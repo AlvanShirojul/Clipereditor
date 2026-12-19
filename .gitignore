@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+tools/
+sample/demo.mp4
+.env
+.env.*
+!.env.example
+*.log
+Thumbs.db
+.DS_Store

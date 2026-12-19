@@ -1,0 +1,95 @@
+RANGKAI STUDIO   /   WINDOWS x64   /   0.1.0
+Editor video pendek untuk satu pengguna di komputer lokal
+
+API PELANGGAN
+Edit manual dan Whisper lokal tidak memerlukan kunci API. Paket ini tidak
+menyertakan kunci atau saldo cloud. Jika ingin memakai fitur cloud, buka
+Panduan-API.html di folder aplikasi atau klik Pengaturan > Panduan API
+pelanggan. Buat kunci di akun sendiri dan isi hanya layanan yang dipakai.
+Jangan pernah mengirim kunci ke penjual.
+
+INSTALASI
+1. Ekstrak seluruh ZIP ke folder pendek yang dapat ditulis, misalnya
+   D:\Rangkai. Simpan aplikasi terpisah dari versi sebelumnya.
+2. Klik Pasang.cmd dan pilih 1. Bila ada prasyarat yang belum tersedia,
+   pilih 2 untuk pemasangan melalui WinGet. Periksa permintaan Windows.
+   Alternatif manual adalah Node.js 24 dengan npm serta FFmpeg dan FFprobe
+   di PATH. Buka kembali terminal setelah pemasangan.
+3. Klik Rangkai.cmd. Pemasangan pertama membutuhkan internet untuk npm.
+   Browser membuka http://127.0.0.1:5173 ketika server siap. Pertahankan
+   jendela server selama mengedit. Tunggu ekspor selesai sebelum Ctrl+C.
+4. Untuk contoh, pilih 5 di Pasang.cmd. Komputer membuat sample/demo.mp4
+   dengan suara Windows dan menguji ekspor dalam folder data sementara.
+   Demo memerlukan suara System.Speech dan FFmpeg dengan filter drawtext.
+   Mengedit rekaman sendiri dapat dilakukan tanpa membuat demo.
+
+EDIT DAN EKSPOR
+- Pilih Edit manual, unggah video lokal, lalu tekan Play dan Pause.
+  Tekan S untuk membagi klip. Ctrl+Z membatalkan dan Ctrl+Shift+Z mengulangi.
+  Periksa hasil setelah memuat ulang. Tambahkan suara lewat SFX Library.
+- Di Export pilih Preview untuk SFX, transisi, B-roll dan caption animasi.
+  Remotion mencoba Chrome atau Edge lokal. Tanpa keduanya, Chromium perlu
+  diunduh. Bila perlu atur RANGKAI_BROWSER di .env ke lokasi chrome.exe.
+- Smart Cut mengekspor potongan dengan caption statis. Lossless menyalin
+  stream sumber dan titik potong dapat mengikuti keyframe. Kedua mode ini
+  tidak menyertakan SFX tambahan. Tekan Download untuk menyimpan MP4.
+- Pakai Duplikat sebelum mengubah proyek penting. Menghapus proyek juga
+  menghapus hasil ekspor dalam folder proyek. Short terpisah tetap tersedia.
+  File unggahan sumber bisa dipakai beberapa proyek dan tidak ikut dihapus.
+
+TRANSKRIP DAN SHORT
+- Pasang.cmd pilihan 4 mengunduh Whisper dan model small sekitar 500 MB.
+  Tunggu instalasi selesai. Buka kembali aplikasi agar status diperbarui.
+- Untuk menganalisis rekaman lokal tanpa cloud, pilih whisper.cpp lokal
+  dan Analisis momen > Lokal saja di Pengaturan. Biarkan kunci AI kosong.
+  Bahasa otomatis cocok untuk rekaman contoh. Periksa kembali akurasi
+  transkrip serta waktu tiap kata karena Whisper lokal memperkirakan
+  waktu kata dari segmen. Buat short dengan AI menghasilkan hingga empat
+  proyek berdasarkan materi yang tersedia.
+- Pilihan 3 memasang yt-dlp. Gunakan tautan video yang dapat diakses dan
+  boleh digunakan. Bila format berubah jalankan npm run update:ytdlp.
+- Layanan cloud bersifat opsional dan bisa memakai kuota. Groq atau OpenAI
+  menerima audio, Gemini menerima transkrip saat analisis diaktifkan.
+  Copilot, Motion B-roll dan Skill Runner dapat mengirim konteks proyek
+  ke penyedia yang dikonfigurasi. Opsi Lokal saja berlaku untuk pemilihan
+  momen. Mode transkripsi Auto mencoba Groq, OpenAI, lalu Whisper lokal.
+- Pengaturan menyimpan kunci dengan DPAPI untuk akun Windows saat ini.
+  Kunci lama berbentuk teks dikonversi saat menyimpan pengaturan. Centang
+  Hapus semua kunci lalu simpan untuk menghapusnya. Nilai .env terpisah
+  dan tetap berupa teks biasa. Untuk penyedia khusus, isi alamat dan kunci
+  bersama di UI atau atur LLM_BASE_URL dan LLM_API_KEY bersama di .env.
+  Nama model lama deepseek-chat pada layanan DeepSeek otomatis dipetakan
+  ke deepseek-flash. Gemini 3.5 Flash menggunakan Gemini 3.6 Flash. Jangan bagikan .env, folder data atau log.
+
+PERAWATAN
+Tutup aplikasi sebelum mencadangkan seluruh folder data dan media eksternal.
+Lokasi file lokal bisa tersimpan sebagai jalur absolut. Untuk memulihkan
+proyek, pertahankan lokasi media. Jika berpindah akun Windows, simpan
+settings.json lama secara terpisah dan isi pengaturan baru melalui aplikasi.
+Hindari menjalankan dua versi pada data yang sama. Jangan meneruskan port
+lokal ke internet. Jika port dipakai, tutup sesi lain atau jalankan di CMD
+  set PORT=5180
+  Rangkai.cmd
+Untuk instalasi ulang dependensi hapus penanda node_modules\.ready dan
+jalankan kembali Rangkai.cmd. Jangan menghapus data proyek.
+
+PENGUJIAN PENGEMBANG
+Jalankan dari folder aplikasi setelah instalasi dan pembuatan demo.
+  npm test
+  node scripts/restart.mjs
+  node scripts/smoke.mjs lossless
+  node scripts/smoke.mjs remotion --whisper
+  node scripts/smoke.mjs smart --long
+  node scripts/shorts.mjs
+  node scripts/youtube.mjs
+  npm install --no-save --package-lock=false playwright-core@1.66.1
+  node scripts/ui.mjs
+Uji UI memerlukan Chrome. Uji shorts memerlukan Whisper. Uji YouTube
+memerlukan yt-dlp dan internet. Uji API cloud menggunakan respons simulasi.
+Jalankan satu per satu. Port uji 39174 dan 39179 harus kosong.
+
+ISI PAKET
+Efek suara dibuat dengan scripts/sfx.ts. Dua templat peluncuran produk
+dan transisi vlog disertakan di skills. Demo dibuat lokal. THIRD-PARTY.txt
+memuat inventaris dependensi npm dan berkas lisensi yang ditemukan.
+Gunakan materi yang Anda miliki atau yang penggunaannya sudah diizinkan.

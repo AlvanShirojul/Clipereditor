@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Panduan API pelanggan · Rangkai Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#17211d;font:16px/1.58 "Segoe UI",Arial,sans-serif}
+main{max-width:900px;margin:auto;padding:32px 20px 60px}header{background:#102820;color:#f8faed;padding:clamp(22px,5vw,48px);border-radius:20px}
+header b{font-size:13px;letter-spacing:2px;color:#ccff70}h1,h2,h3{line-height:1.15;letter-spacing:-.03em}h1{font-size:clamp(32px,6vw,52px);margin:20px 0 12px}h2{font-size:26px;margin:36px 0 12px}h3{font-size:21px;margin:0 0 8px}p{margin:8px 0 12px}header p{max-width:670px;color:#e5ede5}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}nav a{color:#d7ff88}a{color:#00604b;text-underline-offset:3px;font-weight:600}
+article,aside{border:1px solid #d9e3dc;border-radius:14px;padding:22px;background:white;margin:12px 0;break-inside:avoid}aside{background:#e9f6d0;border-color:#cfdfa8}ol,ul{padding-left:22px;margin:10px 0}li+li{margin-top:7px}code{background:#eef2ef;border-radius:4px;padding:2px 5px;font-size:.93em;overflow-wrap:anywhere}.small,footer{font-size:14px;color:#495f56}footer{margin-top:25px}strong{font-weight:650}article a{display:inline-block;margin:2px 0 5px}section{scroll-margin-top:15px}
+@media print{body{background:white;font-size:10pt}main{padding:0}header{padding:0}header,header b,header p,nav a{color:#102820}nav{display:none}a[href^=http]:after{content:" (" attr(href) ")";font-weight:400}h1{font-size:26pt}h2{font-size:17pt;break-after:avoid}article,aside{padding:12px}footer{font-size:9pt}}
+</style>
+<main>
+<header><b>RANGKAI STUDIO &nbsp; / &nbsp; PANDUAN PELANGGAN</b>
+<h1>Atur API Anda sendiri</h1>
+<p>Anda dapat mulai mengedit tanpa API. Untuk fitur cloud, buat kunci di akun penyedia pilihan Anda. Paket Rangkai Studio tidak menyertakan kunci, saldo, atau kuota API.</p>
+<nav><a href="#lokal">Tanpa API</a><a href="#pasang">Pasang kunci</a><a href="#layanan">Pilih layanan</a><a href="#uji">Uji fitur</a><a href="#bantuan">Bantuan</a></nav></header>
+<section id="lokal"><h2>1 &nbsp; Mulai tanpa API</h2>
+<aside><strong>Untuk memotong dan mengekspor video</strong><p>Buka <code>Rangkai.cmd</code>, pilih <strong>Edit manual</strong>, lalu unggah video. Putar, jeda, tekan <strong>S</strong> untuk memotong, lalu pilih <strong>Export</strong>. Biarkan semua kolom kunci kosong.</p>
+<strong>Untuk caption dan pemilihan klip lokal</strong><p>Jalankan <code>Pasang.cmd</code> dan pilih <strong>4</strong>. Tunggu unduhan Whisper sekitar 500 MB selesai, lalu mulai ulang aplikasi. Di <strong>Pengaturan</strong>, pilih <strong>Provider STT → whisper.cpp lokal</strong>, <strong>Bahasa → Auto-detect</strong> dan <strong>Analisis momen → Lokal saja</strong>. Simpan. Pilih <strong>Buat short dengan AI</strong> dan unggah video berisi percakapan.</p></aside>
+<p class="small">Pemasangan awal memerlukan internet. Impor YouTube menggunakan yt-dlp dari menu 3 dan tidak membutuhkan kunci AI. Gunakan materi yang Anda miliki atau boleh Anda gunakan.</p></section>
+<section id="pasang"><h2>2 &nbsp; Hubungkan akun Anda</h2>
+<ol><li>Pilih layanan sesuai fitur pada bagian 3. Untuk transkripsi cloud, cukup pilih salah satu dari Groq dan OpenAI.</li>
+<li>Masuk ke portal resmi melalui tautan di bawah. Pilih akun atau proyek Anda, periksa kuota, tarif dan batas pengeluaran, lalu buat kunci API. Beri nama yang mudah dikenali, misalnya <em>Rangkai di laptop</em>.</li>
+<li>Salin kunci. Buka ikon roda gigi <strong>Pengaturan</strong> di dasbor Rangkai Studio. Tempel kunci di kolom yang sesuai, lalu klik <strong>Simpan pengaturan</strong>. Tidak perlu mengedit file konfigurasi.</li>
+<li>Buka kembali Pengaturan. Kunci yang tersimpan ditampilkan tersamar. Ini menunjukkan bahwa kunci sudah diisi. Gunakan uji singkat di bagian 4 untuk memeriksa akses layanan.</li></ol>
+<p><strong>Biaya mengikuti akun Anda.</strong> Penyedia dapat mengenakan biaya untuk permintaan, termasuk uji coba. Langganan ChatGPT dan penggunaan API OpenAI memiliki tagihan terpisah. Jangan kirim kunci kepada penjual atau dukungan pelanggan.</p></section>
+<section id="layanan"><h2>3 &nbsp; Pilih layanan yang diperlukan</h2>
+<article><h3>Groq · transkripsi suara</h3><a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Buat kunci di Groq Console ↗</a>
+<p>Isi <strong>Groq API key</strong>. Pilih <strong>Provider STT → Groq</strong> dan bahasa rekaman. Aplikasi mengirim audio ke Groq untuk menghasilkan teks dan waktu kata.</p></article>
+<article><h3>OpenAI · alternatif transkripsi</h3><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">Buat kunci di OpenAI Platform ↗</a>
+<p>Isi <strong>OpenAI API key (fallback)</strong>. Pilih <strong>Provider STT → OpenAI</strong> untuk menggunakan OpenAI secara langsung. Audio dikirim ke OpenAI.</p>
+<p class="small">Mode Auto mencoba Groq, lalu OpenAI, lalu Whisper lokal sesuai ketersediaan. Pilih penyedia tertentu bila Anda ingin menghindari perpindahan layanan otomatis.</p></article>
+<article><h3>Gemini · memilih momen dari transkrip</h3><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Buat kunci di Google AI Studio ↗</a>
+<p>Di bagian <strong>Viral Hook Finder</strong>, isi <strong>Gemini API key</strong>. Pilih <strong>Kirim transkrip ke Gemini jika tersedia</strong>. Model bawaan <code>gemini-3.6-flash</code>.</p>
+<p>Siapkan transkripsi terlebih dahulu melalui Whisper lokal, Groq, atau OpenAI. Gemini menerima konteks transkrip dan arahan Anda. Jika Gemini tidak tersedia, aplikasi dapat memilih klip secara lokal.</p></article>
+<article><h3>DeepSeek · perintah Copilot</h3><a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">Buat kunci di DeepSeek Platform ↗</a>
+<p>Di bagian <strong>State Executor — DeepSeek</strong>, isi <strong>API key</strong>. Gunakan <strong>Base URL</strong> <code>https://api.deepseek.com</code> dan <strong>Model</strong> <code>deepseek-flash</code>. Copilot dapat mengirim instruksi dan konteks proyek untuk mengubah timeline.</p>
+<p class="small">Untuk penyedia kompatibel OpenAI lainnya, gunakan alamat dan ID model resmi penyedia tersebut. Ganti kunci bersamaan dengan alamat penyedia. Jangan mengirim kunci lama ke alamat baru.</p></article>
+<p><strong>Kontrol data.</strong> Opsi Lokal saja mengatur analisis momen. Copilot, Motion B-roll dan Skill Runner dapat memakai layanan yang dikonfigurasi. Untuk pemrosesan AI lokal, kosongkan semua kunci cloud, termasuk di lingkungan sistem, dan gunakan Whisper lokal.</p></section>
+<section id="uji"><h2>4 &nbsp; Periksa hasil</h2><p>Gunakan video pendek tanpa data sensitif. Bila perlu, <code>Pasang.cmd</code> pilihan <strong>5</strong> membuat <code>sample/demo.mp4</code> dengan suara Windows.</p>
+<ul><li><strong>Transkripsi</strong> — pilih penyedia secara eksplisit, simpan, lalu pilih <strong>Buat short dengan AI</strong> untuk rekaman baru. Periksa caption pada timeline.</li>
+<li><strong>Gemini</strong> — masukkan arahan, misalnya “Temukan bagian yang menjelaskan langkah praktis”. Periksa log pemrosesan dan riwayat penggunaan di portal penyedia. Klip yang berhasil dibuat juga bisa berasal dari analisis lokal.</li>
+<li><strong>Copilot</strong> — buka salinan proyek, minta “Ubah nama proyek menjadi Uji Copilot”, lalu periksa perubahan nama.</li></ul></section>
+<section id="bantuan"><h2>5 &nbsp; Jika layanan gagal</h2>
+<article><p><strong>401 atau 403</strong> — periksa akun, izin proyek, penyedia, dan masa berlaku kunci. Buat kunci pengganti bila perlu.</p>
+<p><strong>400 atau 404</strong> — periksa ID model dan Base URL. Pastikan model tersedia bagi akun Anda.</p>
+<p><strong>429</strong> — periksa kuota, saldo, dan batas permintaan. Tunggu sebelum mencoba lagi.</p>
+<p><strong>503 atau koneksi terputus</strong> — periksa jaringan, status layanan dan konfigurasi penyedia. Untuk Whisper, pastikan pilihan 4 di Pasang.cmd sudah selesai.</p>
+<p><strong>Kunci tetap aktif setelah dihapus</strong> — periksa <code>.env</code> dan variabel lingkungan Windows. Nilainya dapat menggantikan pengaturan aplikasi. Mulai ulang aplikasi setelah mengubahnya.</p></article>
+<h2>Mengganti atau mencabut kunci</h2><p>Untuk mengganti satu kunci, tempel kunci baru di kolom yang sama, lalu simpan. Untuk menghapus semua kunci aplikasi, centang <strong>Hapus semua kunci tersimpan saat menyimpan</strong>, lalu klik <strong>Simpan pengaturan</strong>.</p>
+<p>Kunci dari Pengaturan dienkripsi untuk akun Windows Anda. Jika kunci bocor atau perangkat berpindah pemilik, cabut kunci melalui portal penyedia. Menghapusnya di Rangkai tidak mencabut akses di portal.</p></section>
+<footer>Rangkai Studio · Windows x64 · 0.1.0 &nbsp; · &nbsp; Gunakan Ctrl+P untuk mencetak atau menyimpan PDF.</footer>
+</main></html>

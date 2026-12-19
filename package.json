@@ -1,0 +1,48 @@
+{
+  "name": "rangkai-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rangkai Studio — AI-native short-form video editor with JSON state as the single source of truth.",
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false server/index.ts",
+    "build": "vite build",
+    "start": "cross-env NODE_ENV=production tsx server/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "setup:tools": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-tools.ps1",
+    "setup:whisper": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-tools.ps1 -WhisperOnly",
+    "update:ytdlp": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/update-ytdlp.ps1",
+    "demo:video": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-sample.ps1",
+    "setup:youtube": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-tools.ps1 -YouTubeOnly",
+    "test": "npm run typecheck && npm run build && npm run demo:video && node --import tsx scripts/settings.mjs && node --import tsx scripts/providers.mjs && node scripts/smoke.mjs smart"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.539",
+    "@remotion/player": "^4.0.539",
+    "@remotion/renderer": "^4.0.539",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "immer": "^11.2.9",
+    "lucide-react": "^1.66.0",
+    "multer": "^2.5.0",
+    "nanoid": "^6.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5",
+    "remotion": "^4.0.539",
+    "zod": "^4.6.7",
+    "zustand": "^5.0.16"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "cross-env": "^10.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5"
+  }
+}
